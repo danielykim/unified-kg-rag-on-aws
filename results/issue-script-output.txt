@@ -1,0 +1,6 @@
+== script as in the issue, 10,000 nodes ==
+calculate_betweenness=True: 32.05 s
+calculate_betweenness=False: 0.04 s
+== same script with 74_368 nodes ==
+calculate_betweenness=True: 457.53 s
+calculate_betweenness=False: 0.43 s
