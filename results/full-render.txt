@@ -1,6 +1,18 @@
-main, run 1:
+Full renders of 2026-12-12 on the 74,368-node export, all under taskset -c 20.
+The two main runs ran the code of main. The option 3 runs set PYTHONPATH to the option 3 checkout.
+Paths are relative to the measurement directory.
+
+main, run 1 (14:16 UTC):
+	Command being timed: "taskset -c 20 .venv/bin/run-visualization --config-path runs/s8000/config.yaml --data-path runs/s8000/cache/pipeline-6b17b8fc-20261211_134223_f97079/visualization/visualization_data.json --renderers static --output-directory render-final/viz"
 	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:48.63
-main, run 2:
+	Maximum resident set size (kbytes): 837320
+2026-12-12T14:16:34.236791Z [info     ] Graph has 74368 nodes (> 2000); using sampled betweenness (k=2000) instead of exact to bound runtime.
+2026-12-12T14:16:34.237002Z [info     ] Calculating degree centrality...
+2026-12-12T14:16:34.279972Z [info     ] Calculating betweenness centrality...
+2026-12-12T14:27:18.391064Z [info     ] Calculating pagerank centrality...
+2026-12-12T14:27:18.741809Z [info     ] Centrality calculation completed for 74368 nodes
+main, run 2 (14:30 UTC):
+	Command being timed: "taskset -c 20 .venv/bin/run-visualization --config-path runs/s8000/config.yaml --data-path runs/s8000/cache/pipeline-6b17b8fc-20261211_134223_f97079/visualization/visualization_data.json --renderers static --output-directory render-baseline/viz"
 	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:46.20
 	Maximum resident set size (kbytes): 835136
 2026-12-12T14:30:41.815232Z [info     ] Graph has 74368 nodes (> 2000); using sampled betweenness (k=2000) instead of exact to bound runtime.
@@ -9,28 +21,43 @@ main, run 2:
 2026-12-12T14:42:23.518384Z [info     ] Calculating pagerank centrality...
 2026-12-12T14:42:23.894209Z [info     ] Centrality calculation completed for 74368 nodes
 option 3, run 1:
+	Command being timed: "taskset -c 20 repo/.venv/bin/run-visualization --config-path runs/s8000/config.yaml --data-path runs/s8000/cache/pipeline-6b17b8fc-20261211_134223_f97079/visualization/visualization_data.json --renderers static --output-directory render-candidate/viz1"
 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:44.59
 	Maximum resident set size (kbytes): 856460
 2026-12-12T14:42:37.973422Z [info     ] Graph has 74368 nodes (> 2000); using batched sparse betweenness (k=2000) instead of every node as a source.
 2026-12-12T14:42:38.028838Z [info     ] Calculating betweenness centrality...
 2026-12-12T14:43:17.899650Z [info     ] Calculating pagerank centrality...
 option 3, run 2:
+	Command being timed: "taskset -c 20 repo/.venv/bin/run-visualization --config-path runs/s8000/config.yaml --data-path runs/s8000/cache/pipeline-6b17b8fc-20261211_134223_f97079/visualization/visualization_data.json --renderers static --output-directory render-candidate/viz2"
 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:44.37
 	Maximum resident set size (kbytes): 856444
 2026-12-12T14:43:22.325879Z [info     ] Graph has 74368 nodes (> 2000); using batched sparse betweenness (k=2000) instead of every node as a source.
 2026-12-12T14:43:22.371929Z [info     ] Calculating betweenness centrality...
 2026-12-12T14:44:02.274209Z [info     ] Calculating pagerank centrality...
 option 3, run 3:
+	Command being timed: "taskset -c 20 repo/.venv/bin/run-visualization --config-path runs/s8000/config.yaml --data-path runs/s8000/cache/pipeline-6b17b8fc-20261211_134223_f97079/visualization/visualization_data.json --renderers static --output-directory render-candidate/viz3"
 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:44.29
 	Maximum resident set size (kbytes): 856568
 2026-12-12T14:44:06.750395Z [info     ] Graph has 74368 nodes (> 2000); using batched sparse betweenness (k=2000) instead of every node as a source.
 2026-12-12T14:44:06.801002Z [info     ] Calculating betweenness centrality...
 2026-12-12T14:44:46.594309Z [info     ] Calculating pagerank centrality...
-html sha256, main:
+html sha256, main run 1:
+227e0f23c1ab921c8bb9e57421a5433a07b378828d00a8d52fb3086b19e6b813  centrality_comparison.html
+8554cd854608a630fa0e33fb7ac2bddd5945c25fc8edca9381f92f5cfca1eac0  community_size_distribution.html
+c25f362705af986471b1fc9a9ebb8b45449383dfdaca67980213e5664efeb52e  degree_distribution.html
+html sha256, main run 2:
 227e0f23c1ab921c8bb9e57421a5433a07b378828d00a8d52fb3086b19e6b813  centrality_comparison.html
 8554cd854608a630fa0e33fb7ac2bddd5945c25fc8edca9381f92f5cfca1eac0  community_size_distribution.html
 c25f362705af986471b1fc9a9ebb8b45449383dfdaca67980213e5664efeb52e  degree_distribution.html
 html sha256, option 3 run 1:
+227e0f23c1ab921c8bb9e57421a5433a07b378828d00a8d52fb3086b19e6b813  centrality_comparison.html
+8554cd854608a630fa0e33fb7ac2bddd5945c25fc8edca9381f92f5cfca1eac0  community_size_distribution.html
+c25f362705af986471b1fc9a9ebb8b45449383dfdaca67980213e5664efeb52e  degree_distribution.html
+html sha256, option 3 run 2:
+227e0f23c1ab921c8bb9e57421a5433a07b378828d00a8d52fb3086b19e6b813  centrality_comparison.html
+8554cd854608a630fa0e33fb7ac2bddd5945c25fc8edca9381f92f5cfca1eac0  community_size_distribution.html
+c25f362705af986471b1fc9a9ebb8b45449383dfdaca67980213e5664efeb52e  degree_distribution.html
+html sha256, option 3 run 3:
 227e0f23c1ab921c8bb9e57421a5433a07b378828d00a8d52fb3086b19e6b813  centrality_comparison.html
 8554cd854608a630fa0e33fb7ac2bddd5945c25fc8edca9381f92f5cfca1eac0  community_size_distribution.html
 c25f362705af986471b1fc9a9ebb8b45449383dfdaca67980213e5664efeb52e  degree_distribution.html

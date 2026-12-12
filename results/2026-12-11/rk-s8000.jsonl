@@ -1,0 +1,6 @@
+{"epsilon": 0.01, "seed": 42, "seconds": 22.63, "vertex_diameter": 29, "samples": 36513, "max_rel_error": 0.1051, "median_rel_error": 0.0413, "max_abs_error": 0.00049}
+{"epsilon": 0.01, "seed": 43, "seconds": 22.63, "vertex_diameter": 29, "samples": 36513, "max_rel_error": 0.2407, "median_rel_error": 0.0529, "max_abs_error": 0.00088}
+{"epsilon": 0.01, "seed": 44, "seconds": 21.82, "vertex_diameter": 29, "samples": 36513, "max_rel_error": 0.2374, "median_rel_error": 0.0615, "max_abs_error": 0.00113}
+{"epsilon": 0.005, "seed": 42, "seconds": 87.61, "vertex_diameter": 29, "samples": 146052, "max_rel_error": 0.0809, "median_rel_error": 0.0188, "max_abs_error": 0.00029}
+{"epsilon": 0.005, "seed": 43, "seconds": 75.61, "vertex_diameter": 29, "samples": 146052, "max_rel_error": 0.1204, "median_rel_error": 0.0382, "max_abs_error": 0.00041}
+{"epsilon": 0.005, "seed": 44, "seconds": 74.19, "vertex_diameter": 29, "samples": 146052, "max_rel_error": 0.0965, "median_rel_error": 0.0154, "max_abs_error": 0.0003}

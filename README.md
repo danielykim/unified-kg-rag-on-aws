@@ -36,7 +36,19 @@ These files support an issue on `awslabs/unified-kg-rag-on-aws` about the cost o
 | `results/issue-script-output.txt` | Output of the script in the issue, with 10,000 and with 74,368 nodes |
 | `scripts/` | The scripts that produced the files. The shell scripts contain the paths of the benchmark host |
 
-The exact scores of the 74,368-node graph came from an earlier run of the batched kernel with every node as a source. NetworKit 11.3 exact betweenness agreed with them within 2e-12 relative, and rustworkx 0.18.1 agreed within 2e-12 relative.
+## Earlier runs of 2026-12-11
+
+`results/2026-12-11/` and `scripts/2026-12-11/` hold the earlier runs on the same host and export. The issue takes these figures from them: the `nx-parallel` run, the NetworKit KADABRA and exact runs, the 5.6 s render with betweenness off, the error ranges over seeds 42 to 44, and the 9 min 47 s median of the current behaviour on that day.
+
+- `i1-five-rounds.jsonl`: five rounds of the current behaviour against `scripts/2026-12-11/bc_sparse.py`, an earlier version of the batched kernel
+- `ksweep-s8000-static-top25.jsonl`: errors for `k` of 200, 500 and 2,000 at seeds 42 to 44, computed with `bc_sparse.py`
+- `rk-s8000.jsonl`: shortest-path sampling at seeds 42 to 44
+- `nxparallel-s8000.json` and `.stderr`: one `nx-parallel` 0.4 run. The script was piped to Python and not saved, and the worker count was not recorded
+- `networkit-kadabra-*.jsonl`, `kadabra-*.json*`: NetworKit 11.3 KADABRA runs and the comparison of 1 and 8 threads
+- `networkit-exact-s8000.json` and `.stderr`: one NetworKit 11.3 exact run on 8 threads. The script was piped to Python and not saved
+- `viz-default-off.err`: one render with `calculate_betweenness: false`, not pinned
+
+The exact scores of the 74,368-node graph came from `bc_sparse.py` with every node as a source. NetworKit 11.3 exact betweenness agreed with them within 2e-12 relative, and rustworkx 0.18.1 agreed within 2e-12 relative.
 
 ## How to repeat one arm
 

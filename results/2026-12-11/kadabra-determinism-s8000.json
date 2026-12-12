@@ -1,0 +1,50 @@
+[
+  {
+    "topk": 0,
+    "threads": 1,
+    "seconds": 1.9427071379614063,
+    "digest": "4967622d8e39a6199c7316d1b1f1b8778402d9cc9b8e055987a7d69c3876a9f1"
+  },
+  {
+    "topk": 0,
+    "threads": 8,
+    "seconds": 1.054688390053343,
+    "digest": "5408201077a6563acae48495ae6e51cc1c1a2ac40568ee4425be7d28dcd10aa5"
+  },
+  {
+    "topk": 0,
+    "threads": 8,
+    "seconds": 1.0543310440261848,
+    "digest": "5408201077a6563acae48495ae6e51cc1c1a2ac40568ee4425be7d28dcd10aa5"
+  },
+  {
+    "topk": 0,
+    "threads": 8,
+    "seconds": 1.0539820800186135,
+    "digest": "5408201077a6563acae48495ae6e51cc1c1a2ac40568ee4425be7d28dcd10aa5"
+  },
+  {
+    "topk": 25,
+    "threads": 1,
+    "seconds": 3.67520010296721,
+    "digest": "93657a5c3f8a391243751ebf0e5fc1820714b2e5fab66f99aa7656c4d40417b8"
+  },
+  {
+    "topk": 25,
+    "threads": 8,
+    "seconds": 1.2174882619874552,
+    "digest": "250d791ac9c23d9a34cab868b7e0493a2613cde943dfd697a4a9c7502166c068"
+  },
+  {
+    "topk": 25,
+    "threads": 8,
+    "seconds": 1.208698884001933,
+    "digest": "250d791ac9c23d9a34cab868b7e0493a2613cde943dfd697a4a9c7502166c068"
+  },
+  {
+    "topk": 25,
+    "threads": 8,
+    "seconds": 1.3915503909811378,
+    "digest": "250d791ac9c23d9a34cab868b7e0493a2613cde943dfd697a4a9c7502166c068"
+  }
+]
