@@ -75,8 +75,13 @@ dependencies = [
     # Imported directly to warn when LangSmith tracing is on (shared/logging.py).
     "langsmith>=0.3.45,<1.0.0",
     "lxml>=6.0.0",
-    "networkx>=3.4",
+    # 3.5 fixes sampled betweenness normalization when endpoints are excluded;
+    # the batched implementation preserves that source-specific rescaling.
+    "networkx>=3.5",
     "numpy>=1.26.4",
+    # Direct import for batched sparse Brandes centrality. 1.14.1 is the
+    # first release with CPython 3.13 wheels, the upper supported runtime.
+    "scipy>=1.14.1,<2.0.0",
     "opensearch-py>=3.0.0",
     "pydantic>=2.11.7",
     # 6.21.4 fixes the high-severity DoS advisories (GHSA-5849-834g-hvw5 and

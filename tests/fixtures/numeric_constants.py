@@ -182,6 +182,7 @@ ALLOWED: dict[str, str] = {
         "application/storage/cross_run_merge.py:_DERIVE_ROUNDS",
         "application/storage/pending_writes.py:_PART_BYTES",
         "application/storage/visualization_export.py:_READ_BATCH",
+        "domain/ingestion/betweenness.py:_BATCH_SIZE",
         "domain/ingestion/cache_keys.py:_HASH_READ_BYTES",
         "domain/ingestion/claim_resolver.py:_RESOLVE_PROGRESS_EVERY",
         "domain/ingestion/graph_resolver.py:_RESOLVE_PROGRESS_EVERY",

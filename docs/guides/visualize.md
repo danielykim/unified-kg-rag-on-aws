@@ -75,6 +75,8 @@ Ingestion itself renders nothing. Another renderer plugs in through
   topology when it renders, and the `centrality` metrics only when `static`
   is among the renderers (the interactive page does not read them; on a
   5,000-node graph an `interactive`-only run took 22 s instead of 71 s). A
+  sampled betweenness run batches the same Brandes searches as sparse matrix
+  products ([measurement and reproduction](../concepts/defaults-and-evidence.md#static-betweenness-cost)). A
   metric that is off or failed to compute is left out of the centrality
   chart, not drawn as 0.
 - **Files.** `interactive` writes `interactive_graph.html` and, with a

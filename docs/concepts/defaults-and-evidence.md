@@ -880,6 +880,36 @@ so the default stays `AUTO`. A hybrid search's vector side also finds some
 typos. Set `0` where names are typed exactly (codes, identifiers) and
 near-miss names must not match.
 
+## Static betweenness cost
+
+The static renderer computes betweenness only when the metric is enabled. Exact mode keeps NetworkX. A sampled run batches its Brandes searches as sparse matrix products and keeps NetworkX's source sample, seed and normalization. NetworkX 3.5 is the minimum because its sampled normalization treats sampled source nodes separately.
+
+Measured on 2026-12-12 on an Amazon EC2 c8i.16xlarge with Python 3.13.15, NetworkX 3.6.1 and SciPy 1.17.1. Each arm ran five times in a fresh process pinned to one CPU, with alternating order and `k=2000`. Other processes ran on the host. The first graph came from the local ingestion path with fake models and synthetic text. It held 74,368 nodes and 134,193 edges.
+
+| Graph | NetworkX source loop | Batched sparse, batch 8 | Largest relative score difference |
+|---|---:|---:|---:|
+| Synthetic ingestion | 465.3 s (460.4-486.1) | 41.2 s (40.9-41.4) | `1.93e-15` on the 25 displayed scores |
+| SNAP Facebook combined | 25.05 s (25.00-25.06) | 2.21 s (2.20-2.56) | `5.22e-14` |
+| 55 by 55 grid | 5.65 s (5.62-5.70) | 4.28 s (4.24-4.29) | `5.06e-15` |
+| 3,000-node path | 4.18 s (4.17-4.21) | 80.1 s (79.5-80.5) | 0 |
+| Lollipop, 50-node clique and 2,950-node path | 4.39 s (4.35-4.51) | 87.1 s (87.0-87.4) | 0 |
+
+The batched search does one sparse product for each BFS level, so its work grows with the depth of each batch. The last two rows show the cost on long-chain graphs. This revision has no depth limit that returns such a graph to NetworkX.
+
+The public cross-check used SNAP's [Facebook combined graph](https://snap.stanford.edu/data/ego-Facebook.html), an anonymized 4,039-node graph with 88,234 edges. The downloaded gzip had SHA-256 `125e84db872eeba443d270c70315c256b0af43a502fcfe51f50621166ad035d7`.
+
+Two `run-visualization --renderers static` runs on the ingestion export took 10 minutes 49 seconds and 11 minutes 46 seconds with NetworkX. Three runs with batching took 44.3 to 44.6 seconds. The three HTML files were byte-identical. The chart prints three decimals, so the score difference in the table is the stricter check. Peak RSS was 836 MiB with batching and 816 MiB with NetworkX.
+
+The batch size keeps temporary arrays linear in the node count. SciPy loads only when sampled betweenness runs, so importing `GraphAnalyzer` kept its 0.4-second and 61 MiB baseline.
+
+To repeat the end-to-end measurement on an export:
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /usr/bin/time -v \
+  uv run run-visualization --config-path config.yaml \
+  --data-path visualization_data.json --renderers static --output-directory viz
+```
+
 ## Graph page size
 
 `graph.visualization.interactive.max_nodes` (600) and `max_edges` (3000)

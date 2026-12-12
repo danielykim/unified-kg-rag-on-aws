@@ -7,6 +7,7 @@ from typing import Any
 import networkx as nx
 from pydantic import BaseModel, Field
 
+from unified_kg_rag.domain.ingestion.betweenness import sampled_betweenness
 from unified_kg_rag.domain.models import Config
 from unified_kg_rag.shared import get_logger
 from unified_kg_rag.shared.logging import log_error
@@ -89,6 +90,21 @@ class GraphAnalyzer:
                 node_name=node_name,
             )
 
+        betweenness_kwargs = {}
+        if self.centrality_config.calculate_betweenness:
+            # k is the pivot-sample size; networkx raises when k exceeds the
+            # node count, so clamp it. None means "use all nodes" (exact).
+            # Exact betweenness is O(V*E) and stalls on large real graphs, so
+            # when k is unset AND the graph exceeds the auto-sample threshold
+            # we limit the source count instead of using every node. Each
+            # source search still grows with the graph. A fixed seed makes
+            # sampled betweenness reproducible; it is ignored by NetworkX
+            # when k is None (exact).
+            betweenness_kwargs = {
+                "sample_size": self._resolve_betweenness_k(),
+                "seed": self.centrality_config.betweenness_seed,
+            }
+
         centrality_methods = {
             "degree": (
                 self.centrality_config.calculate_degree,
@@ -97,18 +113,8 @@ class GraphAnalyzer:
             ),
             "betweenness": (
                 self.centrality_config.calculate_betweenness,
-                nx.betweenness_centrality,
-                # k is the pivot-sample size; networkx raises when k exceeds the
-                # node count, so clamp it. None means "use all nodes" (exact).
-                # Exact betweenness is O(V*E) and stalls on large real graphs, so
-                # when k is unset AND the graph exceeds the auto-sample threshold
-                # we fall back to sampled betweenness (bounded runtime) instead
-                # of exact. A fixed seed makes sampled betweenness reproducible;
-                # it is ignored by networkx when k is None (exact).
-                {
-                    "k": self._resolve_betweenness_k(),
-                    "seed": self.centrality_config.betweenness_seed,
-                },
+                sampled_betweenness,
+                betweenness_kwargs,
             ),
             "pagerank": (
                 self.centrality_config.calculate_pagerank,
@@ -142,8 +148,7 @@ class GraphAnalyzer:
           raises when k > n).
         - If it is None (exact), keep exact only while the graph is at/below the
           auto-sample threshold; above it, switch to sampled betweenness (k =
-          threshold) so exact O(V*E) betweenness cannot stall the analysis phase
-          on a large real graph.
+          threshold) to avoid using every node as a source.
         """
         centrality = self.centrality_config
         n = self._graph.number_of_nodes() if self._graph else 0
@@ -152,8 +157,8 @@ class GraphAnalyzer:
         threshold = centrality.betweenness_auto_sample_threshold
         if n > threshold:
             logger.info(
-                "Graph has %s nodes (> %s); using sampled betweenness (k=%s) "
-                "instead of exact to bound runtime.",
+                "Graph has %s nodes (> %s); using batched sparse "
+                "betweenness (k=%s) instead of every node as a source.",
                 n,
                 threshold,
                 threshold,

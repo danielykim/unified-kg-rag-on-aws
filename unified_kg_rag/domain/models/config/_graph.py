@@ -57,15 +57,17 @@ class CentralityConfig(ConfigSection):
         "nodes than this, automatically switch to sampled betweenness (using "
         "this value as the pivot-sample size) instead of exact all-pairs "
         "shortest paths. Exact betweenness is O(V*E) and stalls on large real "
-        "graphs; sampling keeps the analysis phase bounded. Raise this to force "
-        "exact computation on larger graphs.",
+        "graphs. Sampling limits the source count, but each source search still "
+        "grows with the graph. Raise this to force exact computation on larger "
+        "graphs.",
         json_schema_extra=evidence("operational"),
     )
     betweenness_seed: int = Field(
         default=42,
-        description="Random seed for sampled betweenness (only used when "
-        "betweenness_k is set). Fixed for reproducibility — sampled betweenness "
-        "picks random pivots, so without a seed centrality is non-deterministic.",
+        description="Random seed for sampled betweenness, including automatic "
+        "sampling and an explicit betweenness_k. Fixed for reproducibility — "
+        "sampled betweenness picks random pivots, so without a seed centrality "
+        "is non-deterministic.",
         json_schema_extra=evidence("operational"),
     )
 

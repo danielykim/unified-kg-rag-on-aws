@@ -594,6 +594,7 @@ _THIRD_PARTY: dict[str, frozenset[str]] = {
             "numpy",
             "pydantic",
             "pydantic_core",
+            "scipy",
             "typing_extensions",
         }
     ),

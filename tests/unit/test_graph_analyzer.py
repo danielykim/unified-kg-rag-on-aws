@@ -100,6 +100,53 @@ class TestCentrality:
         assert node.pagerank is None
         assert node.degree is not None
 
+    def test_disabled_betweenness_does_not_select_the_sparse_backend(
+        self, mocker, caplog
+    ) -> None:
+        config = Config()
+        config.graph.visualization.centrality.calculate_betweenness = False
+        config.graph.visualization.centrality.betweenness_auto_sample_threshold = 2
+        graph = _triangle_graph()
+        backend = mocker.patch(
+            "unified_kg_rag.domain.ingestion.graph_analyzer.sampled_betweenness"
+        )
+        analyzer = GraphAnalyzer(config, graph=graph)
+        resolver = mocker.spy(analyzer, "_resolve_betweenness_k")
+
+        with caplog.at_level(logging.INFO):
+            metrics = analyzer.calculate_centrality()
+
+        resolver.assert_not_called()
+        backend.assert_not_called()
+        assert "using batched sparse betweenness" not in caplog.text
+        assert all(metric.betweenness is None for metric in metrics.values())
+
+    def test_large_graph_logs_the_sparse_backend(self, mocker, caplog) -> None:
+        config = Config()
+        config.graph.visualization.centrality.betweenness_auto_sample_threshold = 2
+        graph = _triangle_graph()
+        mocker.patch(
+            "unified_kg_rag.domain.ingestion.graph_analyzer.sampled_betweenness",
+            return_value=dict.fromkeys(graph, 0.0),
+        )
+        with caplog.at_level(logging.INFO):
+            GraphAnalyzer(config, graph=graph).calculate_centrality()
+        assert "using batched sparse betweenness (k=2)" in caplog.text
+
+    def test_betweenness_uses_the_sparse_domain_function(self, mocker) -> None:
+        config = Config()
+        config.graph.visualization.centrality.calculate_degree = False
+        config.graph.visualization.centrality.calculate_pagerank = False
+        graph = _triangle_graph()
+        computed = dict.fromkeys(graph, 0.25)
+        betweenness = mocker.patch(
+            "unified_kg_rag.domain.ingestion.graph_analyzer.sampled_betweenness",
+            return_value=computed,
+        )
+        metrics = GraphAnalyzer(config, graph=graph).calculate_centrality()
+        betweenness.assert_called_once_with(graph, sample_size=None, seed=42)
+        assert {node: value.betweenness for node, value in metrics.items()} == computed
+
     def test_only_the_displayed_methods_are_computed(self) -> None:
         # Closeness and eigenvector centrality were computed (when turned on)
         # and never displayed: the analyzer computes the three it shows.

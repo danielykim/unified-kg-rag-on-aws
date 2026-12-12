@@ -485,8 +485,8 @@ Node centrality metrics the static renderer's centrality chart plots (computed a
 | `pagerank_alpha` | number (≥ 0.0, ≤ 1.0) | `0.85` | upstream: NetworkX's PageRank alpha, 0.85 | PageRank damping factor |
 | `pagerank_max_iter` | integer (≥ 1) | `100` | operational | Maximum iterations for PageRank convergence |
 | `betweenness_k` | integer \| null (≥ 1) | `null` |  | Sample size for betweenness calculation (None for all nodes) |
-| `betweenness_auto_sample_threshold` | integer (≥ 1) | `2000` | operational | When betweenness_k is None (exact) AND the graph has more nodes than this, automatically switch to sampled betweenness (using this value as the pivot-sample size) instead of exact all-pairs shortest paths. Exact betweenness is O(V*E) and stalls on large real graphs; sampling keeps the analysis phase bounded. Raise this to force exact computation on larger graphs. |
-| `betweenness_seed` | integer | `42` | operational | Random seed for sampled betweenness (only used when betweenness_k is set). Fixed for reproducibility — sampled betweenness picks random pivots, so without a seed centrality is non-deterministic. |
+| `betweenness_auto_sample_threshold` | integer (≥ 1) | `2000` | operational | When betweenness_k is None (exact) AND the graph has more nodes than this, automatically switch to sampled betweenness (using this value as the pivot-sample size) instead of exact all-pairs shortest paths. Exact betweenness is O(V*E) and stalls on large real graphs. Sampling limits the source count, but each source search still grows with the graph. Raise this to force exact computation on larger graphs. |
+| `betweenness_seed` | integer | `42` | operational | Random seed for sampled betweenness, including automatic sampling and an explicit betweenness_k. Fixed for reproducibility — sampled betweenness picks random pivots, so without a seed centrality is non-deterministic. |
 
 #### `graph.visualization.interactive`
 
