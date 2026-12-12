@@ -73,14 +73,13 @@ From 0.4.0.
 
 ### Changed
 
-- Static visualization batches a sampled betweenness run as sparse Brandes matrix products instead of one Python
-  graph walk per source. Against the locked NetworkX 3.6.1 baseline, it keeps the same pivots, seed, normalization and
+- Static visualization batches a sampled betweenness run as sparse Brandes matrix products instead of one Python graph
+  walk per source. Against the locked NetworkX 3.6.1 baseline, it keeps the same pivots, seed, normalization and
   rendered values. NetworkX 3.5 is now the minimum because it fixes sampled normalization when endpoints are excluded;
-  installations that resolved 3.4 therefore move to the corrected source-specific values. On a 74,368-node synthetic
-  graph, five runs fell from a 465.3-second median to 41.2 seconds. Long-chain graphs are slower until a depth limit is
-  added; exact mode and the default path on graphs at or
-  below the automatic sample threshold keep NetworkX
-  ([evidence](docs/concepts/defaults-and-evidence.md#static-betweenness-cost)).
+  installations that resolved 3.4 therefore move to the corrected source-specific values. On a 74,368-node graph from
+  the local ingestion path, five runs fell from a 465.3-second median to 41.2 seconds. Long-chain graphs are slower
+  until a depth limit is added; exact mode and the default path on graphs at or below the automatic sample threshold
+  keep NetworkX ([evidence](docs/concepts/defaults-and-evidence.md#static-betweenness-cost)).
 - A model call before the answer that the provider's content filter stops is treated by what it read. One that read
   the retrieved context and that the query cannot do without (`global`'s map when every batch was stopped, DRIFT's
   primer when every fold was and its report-shaped expansion, `iterative`'s controller) declines the query as a

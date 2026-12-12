@@ -888,10 +888,10 @@ Measured on 2026-12-12 on an Amazon EC2 c8i.16xlarge with Python 3.13.15, Networ
 
 | Graph | NetworkX source loop | Batched sparse, batch 8 | Largest relative score difference |
 |---|---:|---:|---:|
-| Synthetic ingestion | 465.3 s (460.4-486.1) | 41.2 s (40.9-41.4) | `1.93e-15` on the 25 displayed scores |
+| Synthetic ingestion | 465.3 s (460.3-486.1) | 41.2 s (40.9-41.4) | `1.93e-15` on the 25 displayed scores |
 | SNAP Facebook combined | 25.05 s (25.00-25.06) | 2.21 s (2.20-2.56) | `5.22e-14` |
 | 55 by 55 grid | 5.65 s (5.62-5.70) | 4.28 s (4.24-4.29) | `5.06e-15` |
-| 3,000-node path | 4.18 s (4.17-4.21) | 80.1 s (79.5-80.5) | 0 |
+| 3,000-node path | 4.18 s (4.17-4.21) | 80.1 s (79.4-80.5) | 0 |
 | Lollipop, 50-node clique and 2,950-node path | 4.39 s (4.35-4.51) | 87.1 s (87.0-87.4) | 0 |
 
 The batched search does one sparse product for each BFS level, so its work grows with the depth of each batch. The last two rows show the cost on long-chain graphs. This revision has no depth limit that returns such a graph to NetworkX.
